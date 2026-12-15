@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "vyemod",
+  "version": "1.0.0",
+  "name": "VyeClientV3",
+  "description": "Client utility mod by Vye78 & DeepSeek",
+  "authors": ["Vye78", "DeepSeek"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.vye78.vyemod.VyeModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "minecraft": "~1.21.4",
+    "java": ">=21"
+  }
+}
