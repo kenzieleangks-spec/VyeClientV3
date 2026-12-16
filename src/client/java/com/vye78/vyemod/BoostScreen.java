@@ -66,7 +66,7 @@ public class BoostScreen extends Screen {
 
         mc.options.getViewDistance().setValue(4);
         mc.options.getSimulationDistance().setValue(4);
-        mc.options.getClouds().setValue(false);
+        mc.options.getClouds().setValue(net.minecraft.client.option.CloudRenderMode.OFF);
         mc.options.getEntityShadows().setValue(false);
         mc.options.getGraphicsMode().setValue(net.minecraft.client.option.GraphicsMode.FAST);
         mc.options.getParticles().setValue(net.minecraft.client.option.ParticleStatus.MINIMAL);
@@ -83,7 +83,7 @@ public class BoostScreen extends Screen {
 
         mc.options.getViewDistance().setValue(oldRD);
         mc.options.getSimulationDistance().setValue(oldSD);
-        mc.options.getClouds().setValue(oldCL);
+        mc.options.getClouds().setValue(net.minecraft.client.option.CloudRenderMode.byId(oldCL ? 1 : 0));
         mc.options.getEntityShadows().setValue(oldES);
         mc.options.getGraphicsMode().setValue(net.minecraft.client.option.GraphicsMode.byId(oldGM));
         mc.options.getParticles().setValue(net.minecraft.client.option.ParticleStatus.byId(oldPT));
