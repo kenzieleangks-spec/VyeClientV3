@@ -95,17 +95,22 @@ public class HudRenderer implements HudRenderCallback {
         }
 
         // Armor Status (kiri atas)
-        if (VyeModClient.armorStatus) {
-            int ay = 4;
-            int ax = 4;
-            for (ItemStack stack : mc.player.getArmorItems()) {
-                if (!stack.isEmpty()) {
-                    ctx.drawItem(stack, ax, ay);
-                    ctx.drawItemInSlot(mc.textRenderer, stack, ax, ay);
-                    ax += 20;
-                }
+if (VyeModClient.armorStatus) {
+    int ay = 4;
+    int ax = 4;
+    for (ItemStack stack : mc.player.getArmorItems()) {
+        if (!stack.isEmpty()) {
+            ctx.drawItem(stack, ax, ay);
+            int max = stack.getMaxDamage();
+            int cur = max - stack.getDamage();
+            if (max > 0) {
+                String dur = cur + "/" + max;
+                ctx.drawText(mc.textRenderer, dur, ax, ay + 16, 0xFFFFFFFF, true);
             }
+            ax += 30;
         }
+    }
+}
 
         // Keystrokes (kiri bawah)
         if (VyeModClient.showKeystrokes) {
